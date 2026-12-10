@@ -24,12 +24,22 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.crew-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.timeline{grid-template-columns:1fr}}@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.grid,.grid.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.crew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.map-shell iframe{height:430px}}@media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 20px))}.hero{padding-top:18px}.slot{grid-template-columns:1fr;gap:6px}.grid,.grid.grid-3,.crew-grid{grid-template-columns:1fr}.map-shell iframe{height:340px}.hero h1{font-size:58px}.card h3{font-size:17px}}a:focus-visible,label:focus-visible{outline:3px solid #c48a1b;outline-offset:2px}
 
 .venue-photo{position:relative;margin:0;overflow:hidden;background:#e9eef5;aspect-ratio:16/9}.venue-photo .card-img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}.photo-source{position:absolute;bottom:0;right:0;max-width:100%;font-size:9px;color:white;background:rgba(0,0,0,.72);padding:3px 6px;line-height:1.15}.photo-fallback{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:8px;font-size:12px;color:var(--navy)}.venue-photo.failed .card-img{visibility:hidden}.venue-photo.failed .photo-fallback{display:grid}.venue-photo.failed .photo-source{display:none}.hero{padding:14px 0 6px}.hero-grid{grid-template-columns:1fr 1fr;align-items:stretch}.hero-art{aspect-ratio:auto;min-height:0;height:100%;max-height:230px}.hero-art img{position:absolute;inset:0;object-fit:cover}.hero-art:after{font-size:clamp(22px,3vw,40px)}.hero h1{font-size:clamp(48px,5.6vw,75px)}.eyebrow{margin-bottom:10px}.hero-actions{margin-top:10px}.section{padding:8px 0 18px}.section-head{margin-bottom:8px}.grid,.grid.grid-3{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.card-body{padding:9px;gap:5px}.card h3{font-size:16px;line-height:1.15}.card p{font-size:12px;line-height:1.3}.card .actions a{padding:6px 8px}.after{display:flow-root}.after .venue-photo{float:right;width:min(34%,300px);margin-left:14px;border-radius:12px}.after .actions{margin-top:9px}.slot{padding:10px;align-items:center}.slot h3{font-size:17px}.slot-time{font-size:15px}@media(max-width:1100px){.grid,.grid.grid-3{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{aspect-ratio:16/8;height:auto;max-height:200px}.grid,.grid.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.grid,.grid.grid-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card h3{font-size:14px}.card-body{padding:8px}.after .venue-photo{float:none;width:100%;max-width:300px;margin:0 0 12px}.hero-art{max-height:170px}.slot{grid-template-columns:104px 1fr}.slot>.pill{grid-column:2;justify-self:start}.slot h3{font-size:16px}}@media(max-width:350px){.grid,.grid.grid-3{grid-template-columns:1fr}}
+
+
+/* v1.6 – compact centered hero; consistent card grids */
+.hero{padding:18px 0 10px}
+.hero-grid{width:min(790px,calc(100% - 28px));grid-template-columns:minmax(0,1fr) minmax(0,350px);gap:clamp(18px,3vw,42px);align-items:center;margin-inline:auto}
+.hero-copy{min-width:0}.hero .eyebrow{font-size:12px;margin:0 0 8px;padding:7px 10px}.hero h1{font-size:clamp(48px,5vw,68px);line-height:.91}.hero-actions{gap:7px;margin-top:12px}.hero-actions .btn{font-size:12px;padding:9px 11px;border-radius:11px}
+.hero-art{width:100%;height:auto;max-height:195px;aspect-ratio:16/9;min-height:0;border-radius:18px;justify-self:center;box-shadow:0 10px 24px rgba(11,35,70,.10)}.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b2346}.hero-art:after{font-size:clamp(18px,2.4vw,27px);left:11px;bottom:9px}
+#food .card h3{font-size:17px}#food .venue-photo{aspect-ratio:16/9}#food .card-body{gap:6px}#food .card p{-webkit-line-clamp:4}#food .section-head h2{color:var(--navy)}
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:18px}.hero-art{max-height:180px}.hero h1{font-size:58px}}
+@media(max-width:600px){.hero{padding:13px 0 6px}.hero-grid{width:calc(100% - 20px);grid-template-columns:1fr;gap:12px}.hero-art{justify-self:start;width:min(100%,340px);max-height:185px}.hero h1{font-size:54px}.hero-actions{margin-top:9px}#food .card h3{font-size:14px}}
 </style>
-<script>document.addEventListener('error',function(e){if(e.target instanceof HTMLImageElement && e.target.closest('.venue-photo')){e.target.closest('.venue-photo').classList.add('failed');}},true);</script></head>
+<script>document.addEventListener('error',function(e){const img=e.target;if(!(img instanceof HTMLImageElement))return;const fig=img.closest('.venue-photo');if(!fig)return;if(img.dataset.fallbackSrc){const fallback=img.dataset.fallbackSrc;delete img.dataset.fallbackSrc;img.src=fallback;return;}fig.classList.add('failed');},true);document.querySelectorAll('.venue-photo img').forEach(img=>{if(img.complete&&!img.naturalWidth){img.dispatchEvent(new Event('error'));}});</script></head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="/"><span class="brand-mark"></span><span>Funday.hu</span></a><input id="menu-toggle" type="checkbox"/><label aria-label="Menü" class="hamburger" for="menu-toggle"><span></span></label><nav class="menu"><a href="/">← Főoldal</a><a href="#program">Program</a><a href="#food">Food</a><a href="#moka">Móka</a><a href="#escape">Escape</a><a href="#koktel">Koktélbárok</a><a href="#sor">Sörözők</a><a href="#este">Esti extra</a><a href="#kozlekedes">Partybusz &amp; közlekedés</a><a href="#afterparty">Afterparty</a><a href="#crew">Crew</a><a href="#terkep">Térkép</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="/"><span class="brand-mark"></span><span>Funday.hu</span></a><input id="menu-toggle" type="checkbox"/><label aria-label="Menü" class="hamburger" for="menu-toggle"><span></span></label><nav class="menu"><a href="/">← Főoldal</a><a href="#program">Program</a><a href="#food">Food</a><a href="#moka">Móka</a><a href="#koktel">Koktélbárok</a><a href="#sor">Sörözők</a><a href="#kozlekedes">Partybusz &amp; közlekedés</a><a href="#afterparty">Afterparty</a><a href="#crew">Crew</a><a href="#terkep">Térkép</a></nav></div></header>
 <main id="top">
-<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">2026. DECEMBER 30. · SZERDA · 11 FŐ</div><h1>Funday<br/><em>2026.</em></h1><div class="hero-actions"><a class="btn" href="#program">Napirend ↓</a><a class="btn alt" href="#moka">Móka</a><a class="btn alt" href="#afterparty">Afterparty</a></div></div><div class="hero-art"><img alt="Funday 2026" referrerpolicy="no-referrer" src="/home-funday-2026-entertainment.webp"/></div></div></section>
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">2026. DECEMBER 30. · SZERDA · 11 FŐ</div><h1>Funday<br/><em>2026.</em></h1><div class="hero-actions"><a class="btn" href="#program">Napirend ↓</a><a class="btn alt" href="#food">Food</a><a class="btn alt" href="#moka">Móka</a><a class="btn alt" href="#afterparty">Afterparty</a></div></div><div class="hero-art"><img alt="Funday 2026" referrerpolicy="no-referrer" src="/home-funday-2026-entertainment.webp"/></div></div></section>
 <section class="section wrap" id="program"><div class="section-head"><div><h2>PROGRAM</h2></div><span class="pill">DEC. 30.</span></div><div class="timeline"><article class="slot"><div class="slot-time">10:00–13:00</div><div><h3>Rudas Fürdő</h3><a class="slot-link" href="https://www.google.com/maps/search/?api=1&amp;query=Rudas+F%C3%BCrd%C5%91" rel="noopener noreferrer" target="_blank">Részletek ↗</a></div><span class="pill">OPCIONÁLIS</span></article><article class="slot"><div class="slot-time">13:00–14:30</div><div><h3>Közös ebéd</h3></div><span class="pill">KEZDÉS</span></article><article class="slot"><div class="slot-time">14:30–19:00</div><div><h3>MÓKA</h3></div><span class="pill">FŐ BLOKK</span></article><article class="slot"><div class="slot-time">19:00–22:00</div><div><h3>Esti folytatás</h3></div><span class="pill">RUGALMAS</span></article><article class="slot"><div class="slot-time">22:00–</div><div><h3><a href="#afterparty">ProSit Buda Bistro</a></h3></div><span class="pill">AFTERPARTY</span></article></div></section>
 <section class="section wrap" id="food"><div class="section-head"><div><h2>FOOD</h2></div></div><div class="grid grid-3">
 <article class="card">
@@ -37,7 +47,6 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 <div class="card-body">
 <h3>Rudas Bistro</h3>
 <div class="addr">Döbrentei tér 9.</div>
-
 <p>Közös ebédhez erős kiindulópont közvetlenül a Rudas mellett.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Rudas+Bistro" rel="noopener noreferrer" target="_blank">Google Maps</a>
@@ -50,21 +59,19 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 <div class="card-body">
 <h3>Szatyor Bár és Galéria</h3>
 <div class="addr">Bartók Béla út 36.</div>
-
 <p>Lazább, karakteres ebéd- vagy korai italopció Bartókon.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Szatyor+B%C3%A1r+%C3%A9s+Gal%C3%A9ria" rel="noopener noreferrer" target="_blank">Google Maps</a>
 <a class="ghost" href="https://szatyorbar.hu/szatyor" rel="noopener noreferrer" target="_blank">Honlap</a>
 </div>
 </div>
-</article></div></section>
+</article><article class="card"><figure class="venue-photo"><img alt="VarjúVár – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.gourmetriporter.hu/images/hirek/varj%C3%BAv%C3%A1r_02.jpg"/><a class="photo-source" href="https://www.gourmetriporter.hu/hircsokor/1610-varjucsalad-koltozott-a-bazarba" rel="noopener noreferrer" target="_blank" title="Képforrás: Gourmet Riporter">Gourmet Riporter ↗</a><a class="photo-fallback" href="https://www.gourmetriporter.hu/hircsokor/1610-varjucsalad-koltozott-a-bazarba" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>VarjúVár</h3><div class="addr">Ybl Miklós tér 4.</div><p>Modern magyar konyha a Várkert Bazárban, elegáns, történelmi környezetben.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Varj%C3%BAV%C3%A1r%2C+Ybl+Mikl%C3%B3s+t%C3%A9r+4.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://varjuvar.vakvarju.com/" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></article><article class="card"><figure class="venue-photo"><img alt="Pata Negra – Kálvin tér – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://kep.cdn.indexvas.hu/welove-media/39/pata-negra-tapas-bar-pest.exact1980w.jpg"/><a class="photo-source" href="https://welovebudapest.com/hely/pata-negra-tapas-bar-pest" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/hely/pata-negra-tapas-bar-pest" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Pata Negra – Kálvin tér</h3><div class="addr">Kálvin tér 8.</div><p>Spanyol tapas, sonkák, tengeri falatok és közösen megosztható fogások.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pata+Negra+%E2%80%93+K%C3%A1lvin+t%C3%A9r%2C+K%C3%A1lvin+t%C3%A9r+8.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://www.patanegra.hu/kapcsolat" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></article><article class="card"><figure class="venue-photo"><img alt="Gettó Gulyás – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://kep.index.hu/1/0/6110/61100/611009/61100971_de6f431541f57f4cb1bb890b69c6917e_wm.jpg"/><a class="photo-source" href="https://welovebudapest.com/hely/getto-gulyas/" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/hely/getto-gulyas/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Gettó Gulyás</h3><div class="addr">Wesselényi utca 18.</div><p>Pörköltöző: velős csont, szarvaspörkölt, borjúpaprikás, klasszikus magyar ízek.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Gett%C3%B3+Guly%C3%A1s%2C+Wessel%C3%A9nyi+utca+18.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://gettogulyas.hu/" rel="noopener noreferrer" target="_blank">Honlap</a><a class="ghost" href="https://gettogulyas.hu/etlap/" rel="noopener noreferrer" target="_blank">Étlap</a></div></div></article></div></section>
 <section class="section wrap" id="moka"><div class="section-head"><div><h2>MÓKA</h2></div><span class="pill">SZERDAI SHORTLIST</span></div><div class="grid">
 <article class="card">
 <figure class="venue-photo"><img alt="Leonoria Kvízbox" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://leonoria.hu/cdn/shop/files/Frame_49_15d9cc65-ef0c-4840-aa5f-9b7e61f7039c.png?v=1771582148&amp;width=1500"/><a class="photo-source" href="https://leonoria.hu/en" rel="noopener noreferrer" target="_blank" title="Képforrás: Leonoria">Leonoria ↗</a><a class="photo-fallback" href="https://leonoria.hu/en" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
 <div class="card-body">
 <h3>Leonoria Kvízbox</h3>
 <div class="addr">Jókai utca 18.</div>
-
 <p>Kvízshow-hangulat, 11 főre különösen jó.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Leonoria+Kv%C3%ADzbox" rel="noopener noreferrer" target="_blank">Google Maps</a>
@@ -77,7 +84,6 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 <div class="card-body">
 <h3>INDOOR MiniGolf</h3>
 <div class="addr">Király utca 8–10.</div>
-
 <p>UV-minigolf és bár egy helyen.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=INDOOR+MiniGolf" rel="noopener noreferrer" target="_blank">Google Maps</a>
@@ -90,7 +96,6 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 <div class="card-body">
 <h3>FlashKart KÖKI</h3>
 <div class="addr">Vak Bottyán utca 75.</div>
-
 <p>Gokart, ha belefér egy gyorsabb verseny.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=FlashKart+K%C3%96KI" rel="noopener noreferrer" target="_blank">Google Maps</a>
@@ -103,7 +108,6 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 <div class="card-body">
 <h3>VR Evolution</h3>
 <div class="addr">Váci út 1–3.</div>
-
 <p>VR-aréna, inkább csapatélményként.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=VR+Evolution" rel="noopener noreferrer" target="_blank">Google Maps</a>
@@ -116,7 +120,6 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 <div class="card-body">
 <h3>Strike Bowling Club</h3>
 <div class="addr">Budafoki út 111–113.</div>
-
 <p>Bowling, ital és biztosan működő klasszikus opció.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Strike+Bowling+Club" rel="noopener noreferrer" target="_blank">Google Maps</a>
@@ -129,7 +132,6 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 <div class="card-body">
 <h3>Iron Bar &amp; DartsGaléria</h3>
 <div class="addr">Bajcsy-Zsilinszky út 19/B.</div>
-
 <p>Darts és ivás együtt, kézenfekvő esti állomás.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Iron+Bar+DartsGal%C3%A9ria" rel="noopener noreferrer" target="_blank">Google Maps</a>
@@ -142,7 +144,6 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 <div class="card-body">
 <h3>SideQuest Bar</h3>
 <div class="addr">Klauzál utca 30.</div>
-
 <p>Gamer kocsma videojátékokkal, csocsóval, darts-szal.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=SideQuest+Bar" rel="noopener noreferrer" target="_blank">Google Maps</a>
@@ -155,41 +156,47 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 <div class="card-body">
 <h3>Let's Go Arcade</h3>
 <div class="addr">Holló utca 6.</div>
-
 <p>Retró játékterem, flipperek, biliárd, teljes bár.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Let%27s+Go+Arcade" rel="noopener noreferrer" target="_blank">Google Maps</a>
 <a class="ghost" href="https://letsgoarcade.com/hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
 </div>
 </div>
-</article></div></section>
-<section class="section wrap" id="escape"><div class="section-head"><div><h2>ESCAPE</h2></div></div><div class="grid grid-3">
-<article class="card">
+</article><article class="card">
 <figure class="venue-photo"><img alt="ILOCKEDYOU" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://i.szalas.hu/pois/28920/original/112653.jpg"/><a class="photo-source" href="https://szallas.hu/programok/ilockedyou-szabaduloszoba-budapest-p28920" rel="noopener noreferrer" target="_blank" title="Képforrás: Szallas.hu">Szallas.hu ↗</a><a class="photo-fallback" href="https://szallas.hu/programok/ilockedyou-szabaduloszoba-budapest-p28920" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
 <div class="card-body">
 <h3>ILOCKEDYOU</h3>
 <div class="addr">Eötvös utca 39.</div>
-
 <p>Stílusos szabadulószoba-opció kisebb csapatokra bontva.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=ILOCKEDYOU" rel="noopener noreferrer" target="_blank">Google Maps</a>
 <a class="ghost" href="https://ilockedyou.hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
 </div>
 </div>
-</article>
-<article class="card">
+</article><article class="card">
 <figure class="venue-photo"><img alt="GAME OVER Escape Rooms" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://budapest.escapegameover.hu/_next/static/chunks/images/_next/static/media/3.93ddfd42_3840.webp"/><a class="photo-source" href="https://budapest.escapegameover.hu/hu/rooms/dracula" rel="noopener noreferrer" target="_blank" title="Képforrás: GAME OVER">GAME OVER ↗</a><a class="photo-fallback" href="https://budapest.escapegameover.hu/hu/rooms/dracula" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
 <div class="card-body">
 <h3>GAME OVER Escape Rooms</h3>
 <div class="addr">Klauzál utca 19.</div>
-
 <p>Sok pálya, erős választék, jól kombinálható vacsorával.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=GAME+OVER+Escape+Rooms" rel="noopener noreferrer" target="_blank">Google Maps</a>
 <a class="ghost" href="https://gameoverbudapest.hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
 </div>
 </div>
+</article><article class="card">
+<figure class="venue-photo"><img alt="Vibe Rooms – VIP karaoke szoba" class="card-img" data-fallback-src="https://ogidindxybccpkxiuaxj.supabase.co/storage/v1/object/public/images/rooms/vip-room-1.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://ogidindxybccpkxiuaxj.supabase.co/storage/v1/object/public/images/rooms/vip-room-2.jpg"/><a class="photo-source" href="https://viberooms.hu/hu/gallery" rel="noopener noreferrer" target="_blank" title="Képforrás: Vibe Rooms">Vibe Rooms ↗</a><a class="photo-fallback" href="https://viberooms.hu/hu/gallery" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
+<div class="card-body">
+<h3>Vibe Rooms</h3>
+<div class="addr">Wesselényi utca 55.</div>
+<p>Privát karaoke, VIP-szoba 8–15 főre. Szerdán 18:00-tól.</p>
+<div class="actions">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Vibe+Rooms%2C+Wessel%C3%A9nyi+utca+55%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a>
+<a class="ghost" href="https://viberooms.hu/hu/rooms" rel="noopener noreferrer" target="_blank">Honlap</a>
+</div>
+</div>
 </article></div></section>
+
 <section class="section wrap" id="koktel"><div class="section-head"><div><h2>KOKTÉLBÁROK</h2></div></div><div class="grid">
 <article class="card">
 <figure class="venue-photo"><img alt="Her Majesty the Rabbit" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://welovebudapest.com/i/fc/her-majesty-the-rabbit-20211027-hirling-balint-011.exact1980w.jpg"/><a class="photo-source" href="https://welovebudapest.com/en/article/2021/10/28/nightlife-secret-cellar-bar-her-majesty-the-rabbit-now-opens-to-the-public" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest / Hirling Bálint">We Love Budapest / Hirling Bálint ↗</a><a class="photo-fallback" href="https://welovebudapest.com/en/article/2021/10/28/nightlife-secret-cellar-bar-her-majesty-the-rabbit-now-opens-to-the-public" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
@@ -323,20 +330,8 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 <a class="ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Stifler+Beerhouse+%26+Kitchen" rel="noopener noreferrer" target="_blank">Honlap</a>
 </div>
 </div>
-</article></div></section>
-<section class="section wrap" id="este"><div class="section-head"><div><h2>ESTI EXTRA</h2></div></div><div class="grid grid-3">
-<article class="card">
-<figure class="venue-photo"><img alt="Vibe Rooms" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://viberooms.hu/wp-content/uploads/2020/09/Girls-singing.jpg"/><a class="photo-source" href="https://viberooms.hu/" rel="noopener noreferrer" target="_blank" title="Képforrás: Vibe Rooms">Vibe Rooms ↗</a><a class="photo-fallback" href="https://viberooms.hu/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Vibe Rooms</h3>
-<div class="addr">Akácfa utca 59.</div>
-<p>Privát karaoke, ha kell még egy plusz esti kör.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Vibe+Rooms" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://viberooms.hu/hu" rel="noopener noreferrer" target="_blank">Honlap</a>
-</div>
-</div>
-</article></div></section>
+</article><article class="card"><figure class="venue-photo"><img alt="Mátra Borozó – Boratórium – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://welovebudapest.com/i/76/budai-helyek-matra-borozo-201909-csudai-sandor-101.exact1980w.jpg"/><a class="photo-source" href="https://welovebudapest.com/en/venue/boratorium-matra-borozo-1/" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/en/venue/boratorium-matra-borozo-1/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Mátra Borozó – Boratórium</h3><div class="addr">Corvin tér 1.</div><p>1948 óta működő, régimódi budai borozó. Zsíros kenyér, fröccs, időutazás.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%A1tra+Boroz%C3%B3+%E2%80%93+Borat%C3%B3rium%2C+Corvin+t%C3%A9r+1.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://kocsmaterkep.hu/hely/matra-boratorium/" rel="noopener noreferrer" target="_blank">Részletek</a></div></div></article><article class="card"><figure class="venue-photo"><img alt="Mélypont Presszó – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://etterem.hu/img/x/p2868n/1374759855-1053.jpg"/><a class="photo-source" href="https://etterem.hu/melypont-presszo" rel="noopener noreferrer" target="_blank" title="Képforrás: Etterem.hu">Etterem.hu ↗</a><a class="photo-fallback" href="https://etterem.hu/melypont-presszo" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Mélypont Presszó</h3><div class="addr">Magyar utca 23.</div><p>Retró pincekocsma, lomizott bútorok, kisüzemi sörök és csocsó. 18:00-tól.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%A9lypont+Pressz%C3%B3%2C+Magyar+utca+23.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://etterem.hu/melypont-presszo" rel="noopener noreferrer" target="_blank">Részletek</a></div></div></article><article class="card"><figure class="venue-photo"><img alt="Krúdy Söröző – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.ittjartam.hu/profil/ugor-images/krudy-sorozo-budapest-38552-1200x800.webp"/><a class="photo-source" href="https://www.ittjartam.hu/budapest/ettermek/krudy-sorozo-budapest/" rel="noopener noreferrer" target="_blank" title="Képforrás: IttJártam">IttJártam ↗</a><a class="photo-fallback" href="https://www.ittjartam.hu/budapest/ettermek/krudy-sorozo-budapest/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Krúdy Söröző</h3><div class="addr">József körút 47.</div><p>Klasszikus körúti kiskocsma, egyszerű sörözés, régi pesti hangulat.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kr%C3%BAdy+S%C3%B6r%C3%B6z%C5%91%2C+J%C3%B3zsef+k%C3%B6r%C3%BAt+47.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://etterem.hu/krudy-sorozo" rel="noopener noreferrer" target="_blank">Részletek</a></div></div></article><article class="card"><figure class="venue-photo"><img alt="Élesztőház – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://elesztohaz.hu/wp-content/uploads/2021/04/Full_DSC04276.jpg"/><a class="photo-source" href="https://elesztohaz.hu/reszeink/eleszto/" rel="noopener noreferrer" target="_blank" title="Képforrás: Élesztőház">Élesztőház ↗</a><a class="photo-fallback" href="https://elesztohaz.hu/reszeink/eleszto/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Élesztőház</h3><div class="addr">Tűzoltó utca 22.</div><p>Független kraftsöröző ipari udvarban, sokféle csapolt sörrel és húsos ételekkel.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=%C3%89leszt%C5%91h%C3%A1z%2C+T%C5%B1zolt%C3%B3+utca+22.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://elesztohaz.hu/reszeink/eleszto/" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></article></div></section>
+
 <section class="section wrap" id="kozlekedes"><div class="section-head"><div><h2>PARTYBUSZ ÉS KÜLÖNLEGES KÖZLEKEDÉS</h2></div></div><div class="grid">
 <article class="card">
 <figure class="venue-photo"><img alt="Ford Expedition limuzin" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://viplimuzin.hu/wp-content/uploads/2026/10/ford-expedition-limuzin-berles-budapest.webp"/><a class="photo-source" href="https://viplimuzin.hu/" rel="noopener noreferrer" target="_blank" title="Képforrás: VIP Limuzin">VIP Limuzin ↗</a><a class="photo-fallback" href="https://viplimuzin.hu/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
