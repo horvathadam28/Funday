@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Funday 2026 – December 30.</title>
-<meta content="Funday 2026 – december 30., szerda, 11 fő. Program, helyek, ital, különleges közlekedés és afterparty." name="description"/>
+<meta content="Funday 2026 – december 30., szerda, 11 fő. Program, helyek, ital és afterparty." name="description"/>
 <meta content="#0b2346" name="theme-color"/>
 <style>
 :root{--navy:#0b2346;--navy2:#123865;--gold:#e6b85c;--ink:#102033;--muted:#64748b;--line:rgba(11,35,70,.12);--shadow:0 16px 40px rgba(11,35,70,.08);--max:1260px}
@@ -61,84 +61,62 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 .hero-actions .btn svg{width:17px;height:17px;flex:none}
 @media (min-width:1101px){.hero-actions .btn{padding:7px 9px}}
 @media (max-width:600px){.hero-actions{gap:5px}.hero-actions .btn{min-height:44px;padding:7px 9px;font-size:11px}.hero-actions .btn svg{width:16px;height:16px}}
+
+/* Final programme: booking status and compact timeline. */
+.status-confirmed{background:#e5f3e9!important;color:#17643b!important;border-color:#c4e7d0!important}
+.status-pending{background:#fff3d4!important;color:#8a620a!important;border-color:#f0dbab!important}
+.booked-card{border-color:#b9daca}
+#program .slot-main{min-width:0}
+#program .slot-main p{line-height:1.35}
+#program .slot-main strong{color:var(--navy)}
+#program .slot-main a:not(.slot-link){color:inherit}
+#program .slot-link{margin-right:9px}
+#moka article[id]{scroll-margin-top:85px}
+#moka .booked-card p{-webkit-line-clamp:4}
+#program .slot h3 a:hover,#program .slot-main p a:hover{text-decoration:underline}
+@media(min-width:1101px){
+ #program .timeline{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #program .slot{min-height:110px}
+ #program .slot .slot-main{flex:1}
+}
+@media(min-width:601px) and (max-width:1100px){
+ #program .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #program .slot{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+ #program .slot .pill{margin-top:auto}
+}
+@media(max-width:600px){
+ #program .slot{grid-template-columns:98px minmax(0,1fr)}
+ #program .slot-time{white-space:nowrap;font-size:13px}
+ #program .slot>.pill{grid-column:2}
+}
 </style>
 <script>document.addEventListener('error',function(e){const img=e.target;if(!(img instanceof HTMLImageElement))return;const fig=img.closest('.venue-photo');if(!fig)return;if(img.dataset.fallbackSrc){const fallback=img.dataset.fallbackSrc;delete img.dataset.fallbackSrc;img.src=fallback;return;}fig.classList.add('failed');},true);document.querySelectorAll('.venue-photo img').forEach(img=>{if(img.complete&&!img.naturalWidth){img.dispatchEvent(new Event('error'));}});</script></head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="/"><span class="brand-mark"></span><span>Funday.hu</span></a><input id="menu-toggle" type="checkbox"/><label aria-label="Menü" class="hamburger" for="menu-toggle"><span></span></label><nav class="menu"><a href="/">← Főoldal</a><a href="#program">Program</a><a href="#food">Food</a><a href="#moka">Móka</a><a href="#koktel">Koktélbárok</a><a href="#sor">Sörözők</a><a href="#kozlekedes">Partybusz &amp; közlekedés</a><a href="#afterparty">Afterparty</a><a href="#crew">Crew</a><a href="#terkep">Térkép</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="/"><span class="brand-mark"></span><span>Funday.hu</span></a><input id="menu-toggle" type="checkbox"/><label aria-label="Menü" class="hamburger" for="menu-toggle"><span></span></label><nav class="menu"><a href="/">← Főoldal</a><a href="#program">Program</a><a href="#food">Food</a><a href="#moka">Móka</a><a href="#koktel">Koktélbárok</a><a href="#sor">Sörözők</a><a href="#afterparty">Afterparty</a><a href="#crew">Crew</a><a href="#terkep">Térkép</a></nav></div></header>
 <main id="top">
-<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">2026. DECEMBER 30. · SZERDA · 11 FŐ</div><h1>Funday<br/><em>2026.</em></h1><nav class="hero-actions" aria-label="Gyors navigáció"><a class="btn" href="#program" title="Napirend" aria-label="Napirend"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5 2 2 4-4"/></svg><span>Napirend</span></a><a class="btn alt" href="#food" title="Étteremválaszték" aria-label="Étteremválaszték"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M20 3c-3 2-4 5-4 9h4m0-9v18"/></svg><span>Food</span></a><a class="btn alt" href="#moka" title="Móka" aria-label="Móka"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="12" rx="5"/><path d="M6 13h4m-2-2v4m7-3h.01m3 3h.01"/></svg><span>Móka</span></a><a class="btn alt" href="#koktel" title="Koktélbárok" aria-label="Koktélbárok"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-9 10L3 4Zm9 10v7m-5 0h10M6 8h12"/></svg><span>Koktél</span></a><a class="btn alt" href="#sor" title="Sörözők és kocsmák" aria-label="Sörözők és kocsmák"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8v12h11V8M16 9h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3M5 8a3 3 0 0 1 0-5 3 3 0 0 1 5 1 3 3 0 0 1 5-1 3 3 0 0 1 1 5H5Zm4 3v6m4-6v6"/></svg><span>Sör</span></a><a class="btn alt" href="#kozlekedes" title="Partybusz és különleges közlekedés" aria-label="Partybusz és különleges közlekedés"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="16" rx="3"/><path d="M3 12h18M12 3v9M6 19v2m12-2v2M7 15h.01m10 0h.01"/></svg><span>Busz</span></a><a class="btn alt" href="#afterparty" title="Afterparty" aria-label="Afterparty"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 5-14 9 9-14 5Zm9-15 2-3m3 6 4-1m-2 7 3 1M9 10l5 5M3 3h.01"/></svg><span>Afterparty</span></a><a class="btn alt" href="#crew" title="Résztvevők" aria-label="Résztvevők"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg><span>Crew</span></a><a class="btn alt" href="#terkep" title="Térkép" aria-label="Térkép"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg><span>Térkép</span></a></nav></div><div class="hero-art"><img alt="Funday 2026" referrerpolicy="no-referrer" src="/home-funday-2026-entertainment.webp"/></div></div></section>
-<section class="section wrap" id="program"><div class="section-head"><div><h2>PROGRAM</h2></div><span class="pill">DEC. 30.</span></div><div class="timeline"><article class="slot"><div class="slot-time">10:00–13:00</div><div><h3>Rudas Fürdő</h3><a class="slot-link" href="https://www.google.com/maps/search/?api=1&amp;query=Rudas+F%C3%BCrd%C5%91" rel="noopener noreferrer" target="_blank">Részletek ↗</a></div><span class="pill">OPCIONÁLIS</span></article><article class="slot"><div class="slot-time">13:00–14:30</div><div><h3>Közös ebéd</h3></div><span class="pill">KEZDÉS</span></article><article class="slot"><div class="slot-time">14:30–19:00</div><div><h3>MÓKA</h3></div><span class="pill">FŐ BLOKK</span></article><article class="slot"><div class="slot-time">19:00–22:00</div><div><h3>Esti folytatás</h3></div><span class="pill">RUGALMAS</span></article><article class="slot"><div class="slot-time">22:00–</div><div><h3><a href="#afterparty">ProSit Buda Bistro</a></h3></div><span class="pill">AFTERPARTY</span></article></div></section>
-<section class="section wrap" id="food"><div class="section-head"><div><h2>FOOD</h2></div></div><div class="grid grid-3">
-<article class="card">
-<figure class="venue-photo"><img alt="Rudas Bistro" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://budapestgyogyfurdoi.synergyfox.app/public/4/galeria/bar/6_b.jpg"/><a class="photo-source" href="https://www.rudasfurdo.hu/galeria/rudas-restaurant-bar" rel="noopener noreferrer" target="_blank" title="Képforrás: Rudas Fürdő">Rudas Fürdő ↗</a><a class="photo-fallback" href="https://www.rudasfurdo.hu/galeria/rudas-restaurant-bar" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Rudas Bistro</h3>
-<div class="addr">Döbrentei tér 9.</div>
-<p>Közös ebédhez erős kiindulópont közvetlenül a Rudas mellett.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Rudas+Bistro" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://rudasbistro.hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Szatyor Bár és Galéria" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://kep.cdn.indexvas.hu/welove-media/11/budai-helyek-hadik-kavehaz-szoda-201909-csudai-sandor-057.inbox1560x1170.jpg"/><a class="photo-source" href="https://welovebudapest.com/hely/szatyor-bar-es-galeria" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest / Csudai Sándor">We Love Budapest / Csudai Sándor ↗</a><a class="photo-fallback" href="https://welovebudapest.com/hely/szatyor-bar-es-galeria" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Szatyor Bár és Galéria</h3>
-<div class="addr">Bartók Béla út 36.</div>
-<p>Lazább, karakteres ebéd- vagy korai italopció Bartókon.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Szatyor+B%C3%A1r+%C3%A9s+Gal%C3%A9ria" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://szatyorbar.hu/szatyor" rel="noopener noreferrer" target="_blank">Honlap</a>
-</div>
-</div>
-</article><article class="card"><figure class="venue-photo"><img alt="VarjúVár – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.gourmetriporter.hu/images/hirek/varj%C3%BAv%C3%A1r_02.jpg"/><a class="photo-source" href="https://www.gourmetriporter.hu/hircsokor/1610-varjucsalad-koltozott-a-bazarba" rel="noopener noreferrer" target="_blank" title="Képforrás: Gourmet Riporter">Gourmet Riporter ↗</a><a class="photo-fallback" href="https://www.gourmetriporter.hu/hircsokor/1610-varjucsalad-koltozott-a-bazarba" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>VarjúVár</h3><div class="addr">Ybl Miklós tér 4.</div><p>Modern magyar konyha a Várkert Bazárban, elegáns, történelmi környezetben.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Varj%C3%BAV%C3%A1r%2C+Ybl+Mikl%C3%B3s+t%C3%A9r+4.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://varjuvar.vakvarju.com/" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></article><article class="card"><figure class="venue-photo"><img alt="Pata Negra – Kálvin tér – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://kep.cdn.indexvas.hu/welove-media/39/pata-negra-tapas-bar-pest.exact1980w.jpg"/><a class="photo-source" href="https://welovebudapest.com/hely/pata-negra-tapas-bar-pest" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/hely/pata-negra-tapas-bar-pest" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Pata Negra – Kálvin tér</h3><div class="addr">Kálvin tér 8.</div><p>Spanyol tapas, sonkák, tengeri falatok és közösen megosztható fogások.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pata+Negra+%E2%80%93+K%C3%A1lvin+t%C3%A9r%2C+K%C3%A1lvin+t%C3%A9r+8.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://www.patanegra.hu/kapcsolat" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></article><article class="card"><figure class="venue-photo"><img alt="Gettó Gulyás – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://kep.index.hu/1/0/6110/61100/611009/61100971_de6f431541f57f4cb1bb890b69c6917e_wm.jpg"/><a class="photo-source" href="https://welovebudapest.com/hely/getto-gulyas/" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/hely/getto-gulyas/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Gettó Gulyás</h3><div class="addr">Wesselényi utca 18.</div><p>Csontvelős pirítós, szarvaspörkölt, borjúpaprikás, klasszikus magyar ízek.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Gett%C3%B3+Guly%C3%A1s%2C+Wessel%C3%A9nyi+utca+18.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://gettogulyas.hu/" rel="noopener noreferrer" target="_blank">Honlap</a><a class="ghost" href="https://gettogulyas.hu/etlap/" rel="noopener noreferrer" target="_blank">Étlap</a></div></div></article></div></section>
-<section class="section wrap" id="moka"><div class="section-head"><div><h2>MÓKA</h2></div><span class="pill">SZERDAI SHORTLIST</span></div><div class="grid">
-<article class="card">
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">2026. DECEMBER 30. · SZERDA · 11 FŐ</div><h1>Funday<br/><em>2026.</em></h1><nav class="hero-actions" aria-label="Gyors navigáció"><a class="btn" href="#program" title="Napirend" aria-label="Napirend"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5 2 2 4-4"/></svg><span>Napirend</span></a><a class="btn alt" href="#food" title="Étteremválaszték" aria-label="Étteremválaszték"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M20 3c-3 2-4 5-4 9h4m0-9v18"/></svg><span>Food</span></a><a class="btn alt" href="#moka" title="Móka" aria-label="Móka"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="12" rx="5"/><path d="M6 13h4m-2-2v4m7-3h.01m3 3h.01"/></svg><span>Móka</span></a><a class="btn alt" href="#koktel" title="Koktélbárok" aria-label="Koktélbárok"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-9 10L3 4Zm9 10v7m-5 0h10M6 8h12"/></svg><span>Koktél</span></a><a class="btn alt" href="#sor" title="Sörözők és kocsmák" aria-label="Sörözők és kocsmák"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8v12h11V8M16 9h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3M5 8a3 3 0 0 1 0-5 3 3 0 0 1 5 1 3 3 0 0 1 5-1 3 3 0 0 1 1 5H5Zm4 3v6m4-6v6"/></svg><span>Sör</span></a><a class="btn alt" href="#afterparty" title="Afterparty" aria-label="Afterparty"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 5-14 9 9-14 5Zm9-15 2-3m3 6 4-1m-2 7 3 1M9 10l5 5M3 3h.01"/></svg><span>Afterparty</span></a><a class="btn alt" href="#crew" title="Résztvevők" aria-label="Résztvevők"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg><span>Crew</span></a><a class="btn alt" href="#terkep" title="Térkép" aria-label="Térkép"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg><span>Térkép</span></a></nav></div><div class="hero-art"><img alt="Funday 2026" referrerpolicy="no-referrer" src="/home-funday-2026-entertainment.webp"/></div></div></section>
+<section class="section wrap" id="program"><div class="section-head"><div><h2>PROGRAM</h2></div><span class="pill">DEC. 30.</span></div><div class="timeline"><article class="slot"><div class="slot-time">10:00</div><div class="slot-main"><h3>Rudas Fürdő</h3><a class="slot-link" href="https://www.google.com/maps/search/?api=1&amp;query=Rudas+F%C3%BCrd%C5%91%2C+Budapest" target="_blank" rel="noopener noreferrer">Térkép ↗</a></div><span class="pill status-confirmed">FIX</span></article>
+<article class="slot"><div class="slot-time">12:40</div><div class="slot-main"><h3><a href="#food">Ebéd</a></h3><p>11 fő</p></div><span class="pill status-pending">TERVEZETT</span></article>
+<article class="slot"><div class="slot-time">14:15–15:15</div><div class="slot-main"><h3><a href="#paniq">Fűrész párbaj</a></h3><p><strong>14:00 érkezés</strong> · Mária utca 29.<br/>PÁNIQ-SZOBA csengő<br/>Fűrész I: 6 fő · Fűrész II: 5 fő</p><a class="slot-link" href="https://paniqszoba.hu/furesz/" target="_blank" rel="noopener noreferrer">Fűrész I ↗</a><a class="slot-link" href="https://paniqszoba.hu/furesz-2/" target="_blank" rel="noopener noreferrer">Fűrész II ↗</a></div><span class="pill status-confirmed">LEFOGLALVA</span></article>
+<article class="slot"><div class="slot-time">16:45–17:45</div><div class="slot-main"><h3><a href="#leonoria">Leonoria Kvízbox</a></h3><p><strong>16:30 érkezés</strong> · Jókai utca 18.<br/>11 fő</p></div><span class="pill status-confirmed">LEFOGLALVA, KIFIZETVE</span></article>
+<article class="slot"><div class="slot-time">18:00</div><div class="slot-main"><h3><a href="#koktel">Koktélbár</a></h3></div><span class="pill status-pending">TERVEZETT</span></article>
+<article class="slot"><div class="slot-time">19:00–22:00</div><div class="slot-main"><h3>Esti folytatás</h3><p><a href="#food">Vacsora</a> · <a href="#sor">sörözés</a></p></div><span class="pill ">RUGALMAS</span></article>
+<article class="slot"><div class="slot-time">22:00–</div><div class="slot-main"><h3><a href="#afterparty">ProSit Buda Bistro</a></h3></div><span class="pill ">AFTERPARTY</span></article></div></section>
+<section class="section wrap" id="food"><div class="section-head"><div><h2>FOOD</h2></div></div><div class="grid"><article class="card"><figure class="venue-photo"><img alt="Stex Ház – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://stexhaz.hu/images/slider/etterm_hangulat_2.jpg"/><a class="photo-source" href="https://stexhaz.hu/en/about-us/events" rel="noopener noreferrer" target="_blank" title="Képforrás: Stex Ház">Stex Ház ↗</a><a class="photo-fallback" href="https://stexhaz.hu/en/about-us/events" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Stex Ház</h3><div class="addr">VIII. József körút 55–57.</div><div class="meta-row"><span class="meta-pill ">EBÉD</span></div><p>Steakek, grilltálak és magyaros fogások. Tágas étterem a Mária utca közelében.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Stex+H%C3%A1z+J%C3%B3zsef+k%C3%B6r%C3%BAt+55%E2%80%9357.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://stexhaz.hu/hu/kapcsolat" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></article>
+<article class="card"><figure class="venue-photo"><img alt="Rákóczi Étterem – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://etterem.hu/img/max960/p9411n/1391771608-5079.jpg"/><a class="photo-source" href="https://etterem.hu/rakoczi-etterem" rel="noopener noreferrer" target="_blank" title="Képforrás: Etterem.hu">Etterem.hu ↗</a><a class="photo-fallback" href="https://etterem.hu/rakoczi-etterem" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Rákóczi Étterem</h3><div class="addr">VIII. Rákóczi tér 9.</div><div class="meta-row"><span class="meta-pill ">EBÉD</span></div><p>Házias magyar konyha, klasszikus fogások és retró vendéglőhangulat.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%A1k%C3%B3czi+%C3%89tterem+R%C3%A1k%C3%B3czi+t%C3%A9r+9.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://rakoczietterem.hu/etlap/" rel="noopener noreferrer" target="_blank">Étlap</a></div></div></article>
+<article class="card"><figure class="venue-photo"><img alt="Pata Negra – Kálvin tér – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://kep.cdn.indexvas.hu/welove-media/39/pata-negra-tapas-bar-pest.exact1980w.jpg"/><a class="photo-source" href="https://welovebudapest.com/hely/pata-negra-tapas-bar-pest" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/hely/pata-negra-tapas-bar-pest" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Pata Negra – Kálvin tér</h3><div class="addr">Kálvin tér 8.</div><div class="meta-row"><span class="meta-pill ">EBÉD</span></div><p>Spanyol tapas, sonkák, tengeri falatok és közösen megosztható fogások.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pata+Negra+%E2%80%93+K%C3%A1lvin+t%C3%A9r%2C+K%C3%A1lvin+t%C3%A9r+8.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://www.patanegra.hu/kapcsolat" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></article>
+<article class="card"><figure class="venue-photo"><img alt="Kandalló Pub – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://production.streetkitchen-cdn.com/kandallo-pub-felzabaltuk-boti-scaled-BpGy4M.webp"/><a class="photo-source" href="https://streetkitchen.hu/cikkek/kandallo-pub-budapest" rel="noopener noreferrer" target="_blank" title="Képforrás: Street Kitchen">Street Kitchen ↗</a><a class="photo-fallback" href="https://streetkitchen.hu/cikkek/kandallo-pub-budapest" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Kandalló Pub</h3><div class="addr">VII. Kertész utca 33.</div><div class="meta-row"><span class="meta-pill ">VACSORA</span></div><p>Díjnyertes hamburgerek, hazai kisüzemi sörök és laza, kétszintes pub.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kandall%C3%B3+Pub+Kert%C3%A9sz+utca+33.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://kandallopub.hu/foglalas/" rel="noopener noreferrer" target="_blank">Foglalás</a></div></div></article>
+<article class="card"><figure class="venue-photo"><img alt="Tuning Bar &amp; Burger – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://etterem.hu/img/max960/p11785n/1418903790-3868.jpg"/><a class="photo-source" href="https://etterem.hu/tuning-bar-burger" rel="noopener noreferrer" target="_blank" title="Képforrás: Etterem.hu">Etterem.hu ↗</a><a class="photo-fallback" href="https://etterem.hu/tuning-bar-burger" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Tuning Bar &amp; Burger</h3><div class="addr">VII. Akácfa utca 45.</div><div class="meta-row"><span class="meta-pill ">VACSORA</span></div><p>Kiadós prémium burgerek, kézműves sörök, kötetlen burgerbár.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tuning+Bar+Burger+Ak%C3%A1cfa+utca+45.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://www.tuningburger.hu/" rel="noopener noreferrer" target="_blank">Honlap / foglalás</a></div></div></article></div></section>
+<section class="section wrap" id="moka"><div class="section-head"><div><h2>MÓKA</h2></div></div><div class="grid"><article class="card booked-card" id="paniq"><figure class="venue-photo"><img alt="PÁNIQ-SZOBA – Fűrész párbaj – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://paniqszoba.hu/frontend/img/palyak/furesz/fo.jpg"/><a class="photo-source" href="https://paniqszoba.hu/furesz/" rel="noopener noreferrer" target="_blank" title="Képforrás: PÁNIQ-SZOBA">PÁNIQ-SZOBA ↗</a><a class="photo-fallback" href="https://paniqszoba.hu/furesz/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>PÁNIQ-SZOBA – Fűrész párbaj</h3><div class="addr">VIII. Mária utca 29. · PÁNIQ-SZOBA csengő</div><div class="meta-row"><span class="meta-pill status-confirmed">LEFOGLALVA</span></div><p>14:15–15:15 · érkezés 14:00. Két azonos pálya, Fűrész I: 6 fő, Fűrész II: 5 fő.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=P%C3%81NIQ-SZOBA+M%C3%A1ria+utca+29.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://paniqszoba.hu/furesz/" rel="noopener noreferrer" target="_blank">Fűrész I</a><a class="ghost" href="https://paniqszoba.hu/furesz-2/" rel="noopener noreferrer" target="_blank">Fűrész II</a></div></div></article>
+<article class="card booked-card" id="leonoria">
 <figure class="venue-photo"><img alt="Leonoria Kvízbox" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://leonoria.hu/cdn/shop/files/Frame_49_15d9cc65-ef0c-4840-aa5f-9b7e61f7039c.png?v=1771582148&amp;width=1500"/><a class="photo-source" href="https://leonoria.hu/en" rel="noopener noreferrer" target="_blank" title="Képforrás: Leonoria">Leonoria ↗</a><a class="photo-fallback" href="https://leonoria.hu/en" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
 <div class="card-body">
 <h3>Leonoria Kvízbox</h3>
 <div class="addr">Jókai utca 18.</div>
-<p>50–60 perces kvízshow, 6 pódium, akár 12 fő. Saját kérdések is kérhetők.</p>
+<div class="meta-row"><span class="meta-pill status-confirmed">LEFOGLALVA, KIFIZETVE</span></div><p>16:45–17:45 · érkezés 16:30. Kvízshow, 6 pódium, 11 játékos.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Leonoria+Kv%C3%ADzbox" rel="noopener noreferrer" target="_blank">Google Maps</a>
 <a class="ghost" href="https://leonoria.hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="INDOOR MiniGolf" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://indoorbudapest.hu/wp-content/uploads/2025/09/VRP_49271.webp"/><a class="photo-source" href="https://indoorbudapest.hu/indoorbudapest/" rel="noopener noreferrer" target="_blank" title="Képforrás: INDOOR">INDOOR ↗</a><a class="photo-fallback" href="https://indoorbudapest.hu/indoorbudapest/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>INDOOR MiniGolf</h3>
-<div class="addr">Király utca 8–10.</div>
-<p>UV-minigolf és bár egy helyen.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=INDOOR+MiniGolf" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://indoorbudapest.hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="PlayVR játékterem" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.playvr.hu/wp-content/uploads/2023/05/PlayVR-gyerek-szulinap-helyszin-04-650x650.jpeg"/><a class="photo-source" href="https://www.playvr.hu/szulinap/" rel="noopener noreferrer" target="_blank" title="Képforrás: PlayVR">PlayVR ↗</a><a class="photo-fallback" href="https://www.playvr.hu/szulinap/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>PlayVR</h3>
-<div class="addr">Róbert Károly körút 67., Domus, 1. emelet</div>
-<p>40 VR-játék, vezeték nélküli aréna és VR-szabadulószobák. Akár 30 játékos egyszerre.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=PlayVR+R%C3%B3bert+K%C3%A1roly+k%C3%B6r%C3%BAt+67+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://www.playvr.hu/foglalas/" rel="noopener noreferrer" target="_blank">Foglalás</a>
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Strike Bowling Club" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.konditerembudapest.hu/media/1b6c903af96b93e36cb755c067ad65b3.jpg"/><a class="photo-source" href="https://www.konditerembudapest.hu/konditerem-budapest-xi.-kerulet/strike-bowling-club" rel="noopener noreferrer" target="_blank" title="Képforrás: Konditerem Budapest">Konditerem Budapest ↗</a><a class="photo-fallback" href="https://www.konditerembudapest.hu/konditerem-budapest-xi.-kerulet/strike-bowling-club" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Strike Bowling Club</h3>
-<div class="addr">Budafoki út 111–113.</div>
-<p>Bowlingpályák, étterem, koktélok.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Strike+Bowling+Club" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://strikebowlingclub.com/" rel="noopener noreferrer" target="_blank">Honlap</a>
 </div>
 </div>
 </article>
@@ -147,83 +125,27 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 <div class="card-body">
 <h3>Iron Bar &amp; DartsGaléria</h3>
 <div class="addr">Bajcsy-Zsilinszky út 64.</div>
-<p>11 steel darts pálya, pályánként 1–4 fő, bár. Nonstop.</p>
+<div class="meta-row"><span class="meta-pill ">OPCIÓ</span></div><p>11 steel darts pálya, pályánként 1–4 fő, bár. Nonstop.</p>
 <div class="actions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Iron+Bar+DartsGal%C3%A9ria%2C+Bajcsy-Zsilinszky+%C3%BAt+64.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a>
 <a class="ghost" href="https://bajcsy.dartsgaleria.hu/foglalas/" rel="noopener noreferrer" target="_blank">Foglalás</a>
 </div>
 </div>
 </article>
+<article class="card"><figure class="venue-photo"><img alt="Noiret Biliárd Szalon – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://welovebudapest.com/i/17/noiret1.exact1980w.jpg"/><a class="photo-source" href="https://welovebudapest.com/hely/noiret-biliard-es-darts-szalon-2" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/hely/noiret-biliard-es-darts-szalon-2" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Noiret Biliárd Szalon</h3><div class="addr">VI. Dessewffy utca 8–10.</div><div class="meta-row"><span class="meta-pill ">OPCIÓ</span></div><p>Biliárdasztalok, darts és bár; a Kvízbox környékén.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Noiret+Bili%C3%A1rd+Dessewffy+utca+8%E2%80%9310.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://noiret.hu/" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></article>
 <article class="card">
-<figure class="venue-photo"><img alt="SideQuest Bar" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://side-quest.bar/_ipx/f_webp%26q_65%26s_2560x1440/hero-bg.jpg"/><a class="photo-source" href="https://side-quest.bar/" rel="noopener noreferrer" target="_blank" title="Képforrás: SideQuest">SideQuest ↗</a><a class="photo-fallback" href="https://side-quest.bar/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
+<figure class="venue-photo"><img alt="INDOOR MiniGolf" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://indoorbudapest.hu/wp-content/uploads/2025/09/VRP_49271.webp"/><a class="photo-source" href="https://indoorbudapest.hu/indoorbudapest/" rel="noopener noreferrer" target="_blank" title="Képforrás: INDOOR">INDOOR ↗</a><a class="photo-fallback" href="https://indoorbudapest.hu/indoorbudapest/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
 <div class="card-body">
-<h3>SideQuest Bar</h3>
-<div class="addr">Klauzál utca 26–28.</div>
-<p>Ingyenes videojátékok, csocsó, darts, gamer koktélok. 16:00-tól.</p>
+<h3>INDOOR MiniGolf</h3>
+<div class="addr">Király utca 8–10.</div>
+<div class="meta-row"><span class="meta-pill ">OPCIÓ</span></div><p>UV-minigolf és bár egy helyen.</p>
 <div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=SideQuest+Bar%2C+Klauz%C3%A1l+utca+26%E2%80%9328.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://side-quest.bar/hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Let's Go Arcade" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/91/6b/e4/caption.jpg?h=1200&amp;s=1&amp;w=1600"/><a class="photo-source" href="https://www.tripadvisor.com/Attraction_Review-g274887-d27129853-Reviews-LET_S_GO_ARCADE-Budapest_Central_Hungary.html" rel="noopener noreferrer" target="_blank" title="Képforrás: Tripadvisor">Tripadvisor ↗</a><a class="photo-fallback" href="https://www.tripadvisor.com/Attraction_Review-g274887-d27129853-Reviews-LET_S_GO_ARCADE-Budapest_Central_Hungary.html" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Let's Go Arcade</h3>
-<div class="addr">Holló utca 6.</div>
-<p>Retró videojátékok, flipperek és biliárd. Nonstop.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Let%27s+Go+Arcade" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://letsgoarcade.com/hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
-</div>
-</div>
-</article><article class="card">
-<figure class="venue-photo"><img alt="ILOCKEDYOU" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://i.szalas.hu/pois/28920/original/112653.jpg"/><a class="photo-source" href="https://szallas.hu/programok/ilockedyou-szabaduloszoba-budapest-p28920" rel="noopener noreferrer" target="_blank" title="Képforrás: Szallas.hu">Szallas.hu ↗</a><a class="photo-fallback" href="https://szallas.hu/programok/ilockedyou-szabaduloszoba-budapest-p28920" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>ILOCKEDYOU</h3>
-<div class="addr">5 belvárosi helyszín</div>
-<p>16 tematikus pálya; a Jókai és Zichy Jenő utcai helyszíneken párhuzamos játék.</p>
-<div class="actions">
-<a href="https://ilockedyou.hu/kapcsolat/" rel="noopener noreferrer" target="_blank">Helyszínek</a>
-<a class="ghost" href="https://ilockedyou.hu/idopontfoglalas/" rel="noopener noreferrer" target="_blank">Foglalás</a>
-</div>
-</div>
-</article><article class="card">
-<figure class="venue-photo"><img alt="GAME OVER Escape Rooms" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://budapest.escapegameover.hu/_next/static/chunks/images/_next/static/media/3.93ddfd42_3840.webp"/><a class="photo-source" href="https://budapest.escapegameover.hu/hu/rooms/dracula" rel="noopener noreferrer" target="_blank" title="Képforrás: GAME OVER">GAME OVER ↗</a><a class="photo-fallback" href="https://budapest.escapegameover.hu/hu/rooms/dracula" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>GAME OVER Escape Rooms</h3>
-<div class="addr">Victor Hugo utca 16.</div>
-<p>15 tematikus szabadulószoba, saját bár és étterem.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=GAME+OVER+Escape+Rooms%2C+Victor+Hugo+utca+16.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://gameoverbudapest.hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
-</div>
-</div>
-</article><article class="card">
-<figure class="venue-photo"><img alt="Vibe Rooms – VIP karaoke szoba" class="card-img" data-fallback-src="https://ogidindxybccpkxiuaxj.supabase.co/storage/v1/object/public/images/rooms/vip-room-1.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://ogidindxybccpkxiuaxj.supabase.co/storage/v1/object/public/images/rooms/vip-room-2.jpg"/><a class="photo-source" href="https://viberooms.hu/hu/gallery" rel="noopener noreferrer" target="_blank" title="Képforrás: Vibe Rooms">Vibe Rooms ↗</a><a class="photo-fallback" href="https://viberooms.hu/hu/gallery" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Vibe Rooms</h3>
-<div class="addr">Wesselényi utca 55.</div>
-<p>Privát karaoke, VIP-szoba 8–15 főre. Szerdán 18:00-tól.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Vibe+Rooms%2C+Wessel%C3%A9nyi+utca+55%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://viberooms.hu/hu/rooms" rel="noopener noreferrer" target="_blank">Honlap</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=INDOOR+MiniGolf" rel="noopener noreferrer" target="_blank">Google Maps</a>
+<a class="ghost" href="https://indoorbudapest.hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
 </div>
 </div>
 </article></div></section>
-<section class="section wrap" id="koktel"><div class="section-head"><div><h2>KOKTÉLBÁROK</h2></div></div><div class="grid">
-<article class="card">
-<figure class="venue-photo"><img alt="Her Majesty the Rabbit" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://welovebudapest.com/i/fc/her-majesty-the-rabbit-20211027-hirling-balint-011.exact1980w.jpg"/><a class="photo-source" href="https://welovebudapest.com/en/article/2021/10/28/nightlife-secret-cellar-bar-her-majesty-the-rabbit-now-opens-to-the-public" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest / Hirling Bálint">We Love Budapest / Hirling Bálint ↗</a><a class="photo-fallback" href="https://welovebudapest.com/en/article/2021/10/28/nightlife-secret-cellar-bar-her-majesty-the-rabbit-now-opens-to-the-public" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Her Majesty the Rabbit</h3>
-<div class="addr">Holló utca 2.</div>
-<p>Privát koktélest, kóstoló vagy zártkörű rendezvény.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Her+Majesty+the+Rabbit" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://rabbit.bar/kapcsolat/" rel="noopener noreferrer" target="_blank">Ajánlatkérés</a>
-</div>
-</div>
-</article>
+<section class="section wrap" id="koktel"><div class="section-head"><div><h2>KOKTÉLBÁROK</h2></div></div><div class="grid"><article class="card"><figure class="venue-photo"><img alt="ShowRum Cocktail Club – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://welovebudapest.com/i/1a/lb-20230522-showrum-0105.exact1980w.jpg"/><a class="photo-source" href="https://welovebudapest.com/cikk/2023/06/08/ejszakai-elet-vagany-koktelok-budapest-koktelbar-showrum/" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/cikk/2023/06/08/ejszakai-elet-vagany-koktelok-budapest-koktelbar-showrum/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>ShowRum Cocktail Club</h3><div class="addr">VI. Hajós utca 23.</div><p>Kreatív signature koktélok és laza bárhangulat a Kvízbox közelében.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=ShowRum+Cocktail+Club+Haj%C3%B3s+utca+23.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://showrum.hu/" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></article>
 <article class="card">
 <figure class="venue-photo"><img alt="Schrödinger Macskája" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://schrodingermacskaja.com/wp-content/uploads/2026/09/CSP_7445-scaled.webp"/><a class="photo-source" href="https://schrodingermacskaja.com/hu/ahelyszin/" rel="noopener noreferrer" target="_blank" title="Képforrás: Schrödinger Macskája">Schrödinger Macskája ↗</a><a class="photo-fallback" href="https://schrodingermacskaja.com/hu/ahelyszin/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
 <div class="card-body">
@@ -272,19 +194,20 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 </div>
 </div>
 </article></div></section>
-<section class="section wrap" id="sor"><div class="section-head"><div><h2>SÖRÖZŐK ÉS KOCSMÁK</h2></div></div><div class="grid">
+<section class="section wrap" id="sor"><div class="section-head"><div><h2>SÖRÖZŐK ÉS KOCSMÁK</h2></div></div><div class="grid"><article class="card"><figure class="venue-photo"><img alt="Krúdy Söröző – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.ittjartam.hu/profil/ugor-images/krudy-sorozo-budapest-38552-1200x800.webp"/><a class="photo-source" href="https://www.ittjartam.hu/budapest/ettermek/krudy-sorozo-budapest/" rel="noopener noreferrer" target="_blank" title="Képforrás: IttJártam">IttJártam ↗</a><a class="photo-fallback" href="https://www.ittjartam.hu/budapest/ettermek/krudy-sorozo-budapest/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Krúdy Söröző</h3><div class="addr">József körút 47.</div><p>Klasszikus körúti kiskocsma, egyszerű sörözés, régi pesti hangulat.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kr%C3%BAdy+S%C3%B6r%C3%B6z%C5%91%2C+J%C3%B3zsef+k%C3%B6r%C3%BAt+47.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://etterem.hu/krudy-sorozo" rel="noopener noreferrer" target="_blank">Részletek</a></div></div></article>
 <article class="card">
-<figure class="venue-photo"><img alt="Parabolic Lazarus Brewpub" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/4a/c1/22/caption.jpg?h=1100&amp;s=1&amp;w=1100"/><a class="photo-source" href="https://www.tripadvisor.com/Restaurant_Review-g274887-d23917284-Reviews-Parabolic_Lazarus_Brewery-Budapest_Central_Hungary.html" rel="noopener noreferrer" target="_blank" title="Képforrás: Tripadvisor">Tripadvisor ↗</a><a class="photo-fallback" href="https://www.tripadvisor.com/Restaurant_Review-g274887-d23917284-Reviews-Parabolic_Lazarus_Brewery-Budapest_Central_Hungary.html" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
+<figure class="venue-photo"><img alt="Stifler Beerhouse &amp; Kitchen" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://kep.cdn.index.hu/1/0/6573/65739/657392/65739273_4853457_66c5fcd3706a55b9e2cf33ca21341856_wm.jpg"/><a class="photo-source" href="https://welovebudapest.com/hely/stifler-beerhouse-kitchen/" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/hely/stifler-beerhouse-kitchen/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
 <div class="card-body">
-<h3>Parabolic Lazarus Brewpub</h3>
-<div class="addr">Lázár utca 4.</div>
-<p>Craft sör és pincehangulat, nem sablon hely.</p>
+<h3>Stifler Beerhouse &amp; Kitchen</h3>
+<div class="addr">Rákóczi út 29.</div>
+<p>Cseh sörházi hangulat, étterem és sörkert.</p>
 <div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Parabolic+Lazarus+Brewpub" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://www.parabolicbrewery.com/" rel="noopener noreferrer" target="_blank">Honlap</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Stifler+Beerhouse+%26+Kitchen%2C+R%C3%A1k%C3%B3czi+%C3%BAt+29.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a>
+<a class="ghost" href="https://stiflerbeerhouse.hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
 </div>
 </div>
 </article>
+<article class="card"><figure class="venue-photo"><img alt="Katakomba – Drink &amp; Darts – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://img3.restaurantguru.com/r585-Katakomba-drink-and-darts-design-2025-06-1.jpg"/><a class="photo-source" href="https://restaurantguru.com/Prince-of-Darts-Budapest" rel="noopener noreferrer" target="_blank" title="Képforrás: Restaurant Guru">Restaurant Guru ↗</a><a class="photo-fallback" href="https://restaurantguru.com/Prince-of-Darts-Budapest" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Katakomba – Drink &amp; Darts</h3><div class="addr">VI. Szondi utca 5.</div><p>Dartsos pincepub, a Leonoria közelében; darts pálya és asztal is foglalható.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Katakomba+Drink+Darts+Szondi+utca+5.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://katakombadartspub.hu/kapcsolat/" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></article>
 <article class="card">
 <figure class="venue-photo"><img alt="Pótkulcs" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://kep.cdn.indexvas.hu/welove-media/d1/ml-171205-014.exact1980w.jpg"/><a class="photo-source" href="https://welovebudapest.com/en/venue/potkulcs-1/" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/en/venue/potkulcs-1/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
 <div class="card-body">
@@ -298,146 +221,19 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:12px}.back{position:fixe
 </div>
 </article>
 <article class="card">
-<figure class="venue-photo"><img alt="Bambi Eszpresszó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://kep.cdn.indexvas.hu/welove-media/a3/bambi-presszo.jpg"/><a class="photo-source" href="https://welovebudapest.com/cikk/2021/05/17/gasztro-domino-konyvdiszko-es-a-titokzatos-majolika-60-eves-a-bambi-presszo" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/cikk/2021/05/17/gasztro-domino-konyvdiszko-es-a-titokzatos-majolika-60-eves-a-bambi-presszo" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
+<figure class="venue-photo"><img alt="Parabolic Lazarus Brewpub" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/4a/c1/22/caption.jpg?h=1100&amp;s=1&amp;w=1100"/><a class="photo-source" href="https://www.tripadvisor.com/Restaurant_Review-g274887-d23917284-Reviews-Parabolic_Lazarus_Brewery-Budapest_Central_Hungary.html" rel="noopener noreferrer" target="_blank" title="Képforrás: Tripadvisor">Tripadvisor ↗</a><a class="photo-fallback" href="https://www.tripadvisor.com/Restaurant_Review-g274887-d23917284-Reviews-Parabolic_Lazarus_Brewery-Budapest_Central_Hungary.html" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
 <div class="card-body">
-<h3>Bambi Eszpresszó</h3>
-<div class="addr">Frankel Leó út 2.</div>
-<p>Régi presszóhangulat, időutazós opció.</p>
+<h3>Parabolic Lazarus Brewpub</h3>
+<div class="addr">Lázár utca 4.</div>
+<p>Craft sör és pincehangulat, nem sablon hely.</p>
 <div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Bambi+Eszpressz%C3%B3" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://www.facebook.com/bambieszpresszo" rel="noopener noreferrer" target="_blank">Facebook</a>
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Ibolya Presszó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://kep.cdn.indexvas.hu/welove-media/ec/ibolya-espresso_balkanyi-laszlo_20140114.exact1980w.jpg"/><a class="photo-source" href="https://welovebudapest.com/cikk/2023/02/22/gasztro-ejszakai-elet-ibolya-espresso-tortenete-retro-kavezo-bambi/" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest / Balkányi László">We Love Budapest / Balkányi László ↗</a><a class="photo-fallback" href="https://welovebudapest.com/cikk/2023/02/22/gasztro-ejszakai-elet-ibolya-espresso-tortenete-retro-kavezo-bambi/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Ibolya Presszó</h3>
-<div class="addr">Ferenciek tere 5.</div>
-<p>Ikonikus régi presszó a belvárosban.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Ibolya+Pressz%C3%B3" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://ibolyaespresso.hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Keleti Waiting Room" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://media.timeout.com/images/106327699/750/562/image.jpg"/><a class="photo-source" href="https://www.timeout.com/hu/budapest/barok/legjobb-kocsma-pub-budapest" rel="noopener noreferrer" target="_blank" title="Képforrás: Time Out">Time Out ↗</a><a class="photo-fallback" href="https://www.timeout.com/hu/budapest/barok/legjobb-kocsma-pub-budapest" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Keleti Waiting Room</h3>
-<div class="addr">Bethlen Gábor utca 3.</div>
-<p>Underground pincekocsma a Keleti mellett, 8–10 sörcsappal.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Keleti+Waiting+Room%2C+Bethlen+G%C3%A1bor+utca+3.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://www.timeout.com/hu/budapest/barok/legjobb-kocsma-pub-budapest" rel="noopener noreferrer" target="_blank">Részletek</a>
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Stifler Beerhouse &amp; Kitchen" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://kep.cdn.index.hu/1/0/6573/65739/657392/65739273_4853457_66c5fcd3706a55b9e2cf33ca21341856_wm.jpg"/><a class="photo-source" href="https://welovebudapest.com/hely/stifler-beerhouse-kitchen/" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/hely/stifler-beerhouse-kitchen/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Stifler Beerhouse &amp; Kitchen</h3>
-<div class="addr">Rákóczi út 29.</div>
-<p>Cseh sörházi hangulat, étterem és sörkert.</p>
-<div class="actions">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Stifler+Beerhouse+%26+Kitchen%2C+R%C3%A1k%C3%B3czi+%C3%BAt+29.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a>
-<a class="ghost" href="https://stiflerbeerhouse.hu/" rel="noopener noreferrer" target="_blank">Honlap</a>
-</div>
-</div>
-</article><article class="card"><figure class="venue-photo"><img alt="Mátra Borozó – Boratórium – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://welovebudapest.com/i/76/budai-helyek-matra-borozo-201909-csudai-sandor-101.exact1980w.jpg"/><a class="photo-source" href="https://welovebudapest.com/en/venue/boratorium-matra-borozo-1/" rel="noopener noreferrer" target="_blank" title="Képforrás: We Love Budapest">We Love Budapest ↗</a><a class="photo-fallback" href="https://welovebudapest.com/en/venue/boratorium-matra-borozo-1/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Mátra Borozó – Boratórium</h3><div class="addr">Corvin tér 1.</div><p>1948 óta működő, régimódi budai borozó. Zsíros kenyér, fröccs, időutazás.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%A1tra+Boroz%C3%B3+%E2%80%93+Borat%C3%B3rium%2C+Corvin+t%C3%A9r+1.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://kocsmaterkep.hu/hely/matra-boratorium/" rel="noopener noreferrer" target="_blank">Részletek</a></div></div></article><article class="card"><figure class="venue-photo"><img alt="Mélypont Presszó – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://etterem.hu/img/x/p2868n/1374759855-1053.jpg"/><a class="photo-source" href="https://etterem.hu/melypont-presszo" rel="noopener noreferrer" target="_blank" title="Képforrás: Etterem.hu">Etterem.hu ↗</a><a class="photo-fallback" href="https://etterem.hu/melypont-presszo" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Mélypont Presszó</h3><div class="addr">Magyar utca 23.</div><p>Retró pincekocsma, lomizott bútorok, kisüzemi sörök és csocsó. 18:00-tól.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%A9lypont+Pressz%C3%B3%2C+Magyar+utca+23.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://etterem.hu/melypont-presszo" rel="noopener noreferrer" target="_blank">Részletek</a></div></div></article><article class="card"><figure class="venue-photo"><img alt="Krúdy Söröző – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.ittjartam.hu/profil/ugor-images/krudy-sorozo-budapest-38552-1200x800.webp"/><a class="photo-source" href="https://www.ittjartam.hu/budapest/ettermek/krudy-sorozo-budapest/" rel="noopener noreferrer" target="_blank" title="Képforrás: IttJártam">IttJártam ↗</a><a class="photo-fallback" href="https://www.ittjartam.hu/budapest/ettermek/krudy-sorozo-budapest/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Krúdy Söröző</h3><div class="addr">József körút 47.</div><p>Klasszikus körúti kiskocsma, egyszerű sörözés, régi pesti hangulat.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kr%C3%BAdy+S%C3%B6r%C3%B6z%C5%91%2C+J%C3%B3zsef+k%C3%B6r%C3%BAt+47.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://etterem.hu/krudy-sorozo" rel="noopener noreferrer" target="_blank">Részletek</a></div></div></article><article class="card"><figure class="venue-photo"><img alt="Élesztőház – helyszínfotó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://elesztohaz.hu/wp-content/uploads/2021/04/Full_DSC04276.jpg"/><a class="photo-source" href="https://elesztohaz.hu/reszeink/eleszto/" rel="noopener noreferrer" target="_blank" title="Képforrás: Élesztőház">Élesztőház ↗</a><a class="photo-fallback" href="https://elesztohaz.hu/reszeink/eleszto/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><div class="card-body"><h3>Élesztőház</h3><div class="addr">Tűzoltó utca 22.</div><p>Független kraftsöröző ipari udvarban, sokféle csapolt sörrel és húsos ételekkel.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=%C3%89leszt%C5%91h%C3%A1z%2C+T%C5%B1zolt%C3%B3+utca+22.%2C+Budapest" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://elesztohaz.hu/reszeink/eleszto/" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></article></div></section>
-<section class="section wrap" id="kozlekedes"><div class="section-head"><div><h2>PARTYBUSZ ÉS KÜLÖNLEGES KÖZLEKEDÉS</h2></div></div><div class="grid">
-<article class="card">
-<figure class="venue-photo"><img alt="Ford Expedition limuzin" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://viplimuzin.hu/wp-content/uploads/2026/10/ford-expedition-limuzin-berles-budapest.webp"/><a class="photo-source" href="https://viplimuzin.hu/" rel="noopener noreferrer" target="_blank" title="Képforrás: VIP Limuzin">VIP Limuzin ↗</a><a class="photo-fallback" href="https://viplimuzin.hu/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Ford Expedition limuzin</h3>
-
-<div class="meta-row"><span class="meta-pill">15 fő</span><span class="price">55 000 Ft / óra</span></div>
-<p>Saját zene, hangulatvilágítás, rövid különjáratnak ideális.</p>
-<div class="actions">
-<a href="https://viplimuzin.hu/" rel="noopener noreferrer" target="_blank">Részletek</a>
-
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Lincoln Navigator" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://limo-budapest.com/fotok/61navigatorlufi800x600.jpg"/><a class="photo-source" href="https://limo-budapest.com/Fleet_14pax-navigator" rel="noopener noreferrer" target="_blank" title="Képforrás: StarLimo">StarLimo ↗</a><a class="photo-fallback" href="https://limo-budapest.com/Fleet_14pax-navigator" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Lincoln Navigator</h3>
-
-<div class="meta-row"><span class="meta-pill">14 fő</span><span class="price">65 000 Ft + ÁFA / óra</span></div>
-<p>Hosszított luxusterepjáró, elegánsabb vonal.</p>
-<div class="actions">
-<a href="https://starlimo.hu/limuzin-berles-flotta_12-16-szemelyes-feher-lincoln-navigator" rel="noopener noreferrer" target="_blank">Részletek</a>
-
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Hummer H2 XXL" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://viplimuzin.hu/wp-content/uploads/2026/10/hummer-h2-limuzin-berles-budapest.webp"/><a class="photo-source" href="https://viplimuzin.hu/" rel="noopener noreferrer" target="_blank" title="Képforrás: VIP Limuzin">VIP Limuzin ↗</a><a class="photo-fallback" href="https://viplimuzin.hu/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Hummer H2 XXL</h3>
-
-<div class="meta-row"><span class="meta-pill">20 fő</span><span class="price">100 000 Ft / óra</span></div>
-<p>Látványos amerikai party-limo.</p>
-<div class="actions">
-<a href="https://viplimuzin.hu/" rel="noopener noreferrer" target="_blank">Részletek</a>
-
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Budapest Partybusz" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.partybus.co.hu/media/partybusz20.jpg"/><a class="photo-source" href="https://www.partybus.co.hu/en/partybuses" rel="noopener noreferrer" target="_blank" title="Képforrás: Partybusz">Partybusz ↗</a><a class="photo-fallback" href="https://www.partybus.co.hu/en/partybuses" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Budapest Partybusz</h3>
-
-<div class="meta-row"><span class="meta-pill">20 fő</span><span class="price">127 000 Ft / óra</span></div>
-<p>Tánctér, zene, körjáratnak vagy átvitelnek is jó.</p>
-<div class="actions">
-<a href="https://www.partybus.co.hu/arak" rel="noopener noreferrer" target="_blank">Részletek</a>
-
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Beer Bus – privát sörbusz" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://beerbusbudapest.com/media/normal/CH9A4912.jpg"/><a class="photo-source" href="https://beerbusbudapest.com/gallery" rel="noopener noreferrer" target="_blank" title="Képforrás: Beer Bus">Beer Bus ↗</a><a class="photo-fallback" href="https://beerbusbudapest.com/gallery" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Beer Bus – privát sörbusz</h3>
-
-<div class="meta-row"><span class="meta-pill">15 főig</span><span class="price">145 000 Ft / óra</span></div>
-<p>Egyórás privát városnézés; korlátlan sör vagy 1 üveg prosecco/fő.</p>
-<div class="actions">
-<a href="https://beerbusbudapest.com/hu/privat" rel="noopener noreferrer" target="_blank">Részletek</a>
-
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Privát nosztalgia-földalatti" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://metros.hu/images/gallery/metro_rolling_stock/schlick/budapest_m1_metro_mfav_schlick_siemens_halske_42.jpg"/><a class="photo-source" href="https://metros.hu/html_php/gallery_budapest_metro_rolling_stock_schlick_fav.php" rel="noopener noreferrer" target="_blank" title="Képforrás: metros.hu (történelmi jármű)">metros.hu (történelmi jármű) ↗</a><a class="photo-fallback" href="https://metros.hu/html_php/gallery_budapest_metro_rolling_stock_schlick_fav.php" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Privát nosztalgia-földalatti</h3>
-
-<div class="meta-row"><span class="meta-pill">18 fő</span><span class="price">Ajánlatkérés</span></div>
-<p>Történelmi földalatti különjárat a Vörösmarty tér és a Mexikói út között.</p>
-<div class="actions">
-<a href="https://bkv.hu/hu/nosztalgia_kulonjaratok" rel="noopener noreferrer" target="_blank">Részletek</a>
-
-</div>
-</div>
-</article>
-<article class="card">
-<figure class="venue-photo"><img alt="Bonaventura – privát dunai hajó" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.dunaihajoberles.hu/wp-content/uploads/2025/06/dunai-hajoberles-setahajozas-16-1024x768.jpg"/><a class="photo-source" href="https://www.dunaihajoberles.hu/" rel="noopener noreferrer" target="_blank" title="Képforrás: Bonaventura">Bonaventura ↗</a><a class="photo-fallback" href="https://www.dunaihajoberles.hu/" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure>
-<div class="card-body">
-<h3>Bonaventura – privát dunai hajó</h3>
-
-<div class="meta-row"><span class="meta-pill">12 fő</span><span class="price">300 EUR / óra</span></div>
-<p>Privát hajózás, beszállás a Marina parton. Saját étel és ital vihető.</p>
-<div class="actions">
-<a href="https://www.dunaihajoberles.hu/" rel="noopener noreferrer" target="_blank">Részletek</a>
-
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Parabolic+Lazarus+Brewpub" rel="noopener noreferrer" target="_blank">Google Maps</a>
+<a class="ghost" href="https://www.parabolicbrewery.com/" rel="noopener noreferrer" target="_blank">Honlap</a>
 </div>
 </div>
 </article></div></section>
+
 <section class="section wrap" id="afterparty"><div class="section-head"><div><h2>AFTERPARTY</h2></div></div><div class="after"><figure class="venue-photo"><img alt="ProSit Buda Bistro" class="card-img" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://media.funiq.hu/images/12/d9/19315_orig_pre-fullhd.jpg"/><a class="photo-source" href="https://funiq.hu/3451-gomba" rel="noopener noreferrer" target="_blank" title="Képforrás: funiQ (Gomba)">funiQ (Gomba) ↗</a><a class="photo-fallback" href="https://funiq.hu/3451-gomba" rel="noopener noreferrer" target="_blank">Képek a forrásoldalon ↗</a></figure><h2>ProSit Buda Bistro</h2><p>22:00-tól · Móricz Zsigmond körtér 10. (Gomba)</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=ProSit+Buda+Bistro" rel="noopener noreferrer" target="_blank">Google Maps</a><a class="ghost" href="https://prositbudabistro.hu/" rel="noopener noreferrer" target="_blank">Honlap</a></div></div></section>
 <section class="section wrap" id="crew"><div class="section-head"><div><h2>CREW</h2></div><span class="pill">11 FŐ</span></div><div class="crew-grid"><div class="crew-name"><span>01</span>Steve</div><div class="crew-name"><span>02</span>Kukszi</div><div class="crew-name"><span>03</span>Krisztián</div><div class="crew-name"><span>04</span>K. Gergely</div><div class="crew-name"><span>05</span>K. Balázs</div><div class="crew-name"><span>06</span>Gábor</div><div class="crew-name"><span>07</span>Fang</div><div class="crew-name"><span>08</span>Cs. Balázs</div><div class="crew-name"><span>09</span>Berci</div><div class="crew-name"><span>10</span>Béla</div><div class="crew-name"><span>11</span>Ádám</div></div></section>
-<section class="section wrap" id="terkep"><div class="section-head"><div><h2>TÉRKÉP</h2></div></div><div class="map-shell"><iframe allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rudas+F%C3%BCrd%C5%91+to+Leonoria+Kv%C3%ADzbox+to+INDOOR+MiniGolf+to+Iron+Bar+DartsGal%C3%A9ria+to+ProSit+Buda+Bistro&amp;output=embed"></iframe></div></section>
+<section class="section wrap" id="terkep"><div class="section-head"><div><h2>TÉRKÉP</h2></div></div><div class="map-shell"><iframe allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rudas+F%C3%BCrd%C5%91+to+P%C3%81NIQ-SZOBA%2C+M%C3%A1ria+utca+29.+to+Leonoria+Kv%C3%ADzbox%2C+J%C3%B3kai+utca+18.+to+ProSit+Buda+Bistro&amp;output=embed"></iframe></div></section>
 </main><a class="back" href="#top" onclick='window.scrollTo({top:0,behavior:"smooth"});return false'>↑</a><footer><div class="wrap">© Funday.hu · Funday 2026 · 2026. december 30. · 11 fő</div></footer><script>document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('menu-toggle').checked=false;}));</script></body></html>
